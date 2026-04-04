@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Grid UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header glass">
+        <h1>Dashboard</h1>
+    </header>
+
+    <nav class="sidebar glass">
+        <h3>Menu</h3>
+        <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="#">📊 Stats</a></li>
+            <li><a href="#">⚙️ Settings</a></li>
+            <textarea name="" placeholder="Title:" id="title_input"></textarea>
+            <select id="dif_input">
+                 <option value="Easy">Easy</option>
+                 <option value="Medium">Medium</option>
+                 <option value="Hard">Hard</option>
+            </select>
+            <input type="number" name="" placeholder="Minutes:" id="time_input" min="0">
+            <button id="submit_btn">Submit</button>
+        </ul>
+    </nav>  
+
+    <main class="content">
+        <h2>Übersicht</h2>
+
+        <div class="grid-section" id="grid">
+            <div class="card">📈 Analytics</div>
+            <div class="card">🔥 Activity</div>
+            <div class="card">🧠 Goals</div>
+            <div class="card">📅 Planner</div>
+        </div>
+    </main>
+
+    <footer class="footer glass">
+        <p>© 2026</p>
+    </footer>
+
+</div>
+<script src="storage.js"></script>
+</body>
+</html>

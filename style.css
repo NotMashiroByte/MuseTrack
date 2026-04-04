@@ -1,0 +1,236 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+}
+
+/* Layout */
+.container {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "sidebar content"
+        "footer footer";
+    gap: 1rem;
+    padding: 1rem;
+    height: 100vh;
+}
+
+/* Glass Effekt */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Bereiche */
+.header {
+    grid-area: header;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    padding: 1.5rem;
+}
+
+.sidebar h3 {
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 1rem;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    display: block;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Content */
+.content {
+    grid-area: content;
+    padding: 1rem;
+}
+
+.content h2 {
+    margin-bottom: 1rem;
+}
+
+/* Grid Cards */
+.grid-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    transition: 0.25s ease;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(255,255,255,0.12);
+}
+
+/* Footer */
+.footer {
+    grid-area: footer;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "content"
+            "sidebar"
+            "footer";
+    }
+}
+
+/* Allgemein */
+input, textarea, button {
+    font-family: inherit;
+    outline: none;
+    border: none;
+}
+
+/* 🔹 INPUT & TEXTAREA */
+input, textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.2s ease;
+    margin-bottom: 0.8rem;
+}
+
+/* Fokus Effekt */
+input:focus, textarea:focus {
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.12);
+}
+
+/* Placeholder */
+input::placeholder, textarea::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+/* 🔹 BUTTON */
+button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px; /* pill shape */
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Hover */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Klick Effekt */
+button:active {
+    transform: scale(0.95);
+}
+
+/* 🔴 Delete Button Variante */
+button.delete {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* 🟢 Success Button */
+button.success {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+/* 🔹 Form Container */
+.form {
+    background: rgba(255,255,255,0.05);
+    padding: 1rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 1rem;
+}
+
+
+/* 🔹 SELECT */
+select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.2s ease;
+    margin-bottom: 0.8rem;
+
+    /* entfernt default browser style */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    /* custom dropdown arrow */
+    background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M5 7l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px;
+}
+
+/* Fokus */
+select:focus {
+    border: 1px solid rgba(255,255,255,0.3);
+    background-color: rgba(255,255,255,0.12);
+}
+
+/* OPTION (limitiert stylbar) */
+option {
+    background: #1e293b;
+    color: white;
+}
