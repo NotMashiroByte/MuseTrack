@@ -8,7 +8,9 @@ from werkzeug.utils import secure_filename
 app = Flask(__name__)
 CORS(app)  
 
-UPLOAD_FOLDER = "UPLOAD_FOLDER"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "UPLOAD_FOLDER")
+
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def load_data():
@@ -85,7 +87,7 @@ def change_data():
         print("ERROR:", e)
         return jsonify({"status": "error", "message": str(e)}), 500
 
-@app.route("/upload", methods=["POST"])  #TODO secrurity problem: user can jsut send a file with the same name as anothr file that is already existing and overwrite it, also make sure that the user can only upload selected file types(pdf, png)
+@app.route("/upload", methods=["POST"])  
 def upload_data():
     try:
         file = request.files["file"]
@@ -94,7 +96,10 @@ def upload_data():
         if file.filename == "":
             return {"error": "no file"}, 400
 
-        filename = secure_filename(file.filename)
+        filename = f"{int(time.time() * 1000)}.pdf"
+        filename = secure_filename(filename)
+
+        print("The file name is: ", filename)
         filepath = os.path.join(UPLOAD_FOLDER, filename)
         file.save(filepath)
 
