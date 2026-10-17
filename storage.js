@@ -7,9 +7,9 @@ function save(newEntry){
     fetch("http://127.0.0.1:5000/add", {
     method: "POST",
     headers: {
-        "Content-Type": "application/json"  // sehr wichtig!
+        "Content-Type": "application/json"  
     },
-    body: JSON.stringify(newEntry)  // JS Objekt → JSON String
+    body: JSON.stringify(newEntry)  
    })
    .then(res => res.json())
    .then(res => console.log(res))
@@ -72,7 +72,7 @@ function uploadFile(id, fileInput) {
 
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("id", id); // 🔥 ID hier rein!
+    formData.append("id", id); 
 
     fetch("http://127.0.0.1:5000/upload", {
         method: "POST",
@@ -142,7 +142,7 @@ function loadCard(item){
             });
 
 
-            const button = document.createElement("button"); //lösch button für jede karte 
+            const button = document.createElement("button"); 
             button.textContent = "X";
             
 
